@@ -18,7 +18,7 @@ export default function App() {
         <Link to='/predict'>Placement Predictor</Link> 
         {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
         <span className='spacer' />
-        (
+        
         {user ? (
           <>
             <span>Hi, {user.name} ({user.role})</span>
