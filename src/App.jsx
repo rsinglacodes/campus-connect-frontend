@@ -3,6 +3,7 @@ import { Routes, Route, Link } from 'react-router-dom';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './AuthContext';
+import Predict from './pages/Predict'; 
 // These pages are downloaded only when the user visits them 
 const EventDetails = lazy(() => import('./pages/EventDetails'));
 const CreateEvent = lazy(() => import('./pages/CreateEvent'));
@@ -14,6 +15,7 @@ export default function App() {
     <>
       <nav className='nav'>
         <Link to='/'>Home</Link>
+        <Link to='/predict'>Placement Predictor</Link> 
         {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
         <span className='spacer' />
         (
@@ -43,6 +45,7 @@ export default function App() {
           />
           <Route path='/login' element={<Login />} />
           <Route path='/register' element={<Register />} />
+          <Route path='/predict' element={<Predict />} /> 
           <Route path='*' element={<main className='container'><p>Page not found</p></main>} />
         </Routes>
       </Suspense>
